@@ -67,7 +67,7 @@ func (f *fakeStore) AgentProfile(_ context.Context, id uuid.UUID) (Profile, erro
 	}
 	p, ok := f.profiles[id]
 	if !ok {
-		return Profile{}, errors.New("no such agent")
+		return Profile{}, fmt.Errorf("%w: no such agent", ErrUnknownAgent)
 	}
 	return p, nil
 }
